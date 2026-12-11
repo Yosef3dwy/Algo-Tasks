@@ -1,0 +1,12 @@
+H -> possible, order: 1
+T -> not possible
+HT -> possible, order: 1 2
+HH -> not possible
+HHH -> possible, order: 1 3 2
+THT -> possible, order: 2 1 3
+HTH -> not possible
+HTHH -> possible, order: 1 2 4 3
+THHTHH -> not possible
+HHHHH -> possible, order: 1 5 3 2 4
+TTTTT -> not possible
+HTTHHTHHTTHHT -> possible, order: 1 2 3 5 4 6 8 7 9 10 12 11 13
