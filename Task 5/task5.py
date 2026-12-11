@@ -66,6 +66,7 @@ def seatKnights(n: int, friends: list[list[bool]]) -> list[int]:
   return seating
 
 if __name__ == "__main__":
+  # Test case 1
   friends = [
     [True, True, False, True],
     [True, True, True, False],
@@ -73,13 +74,12 @@ if __name__ == "__main__":
     [True, False, True, True]
   ]
   n = len(friends)
-  print(seatKnights(n, friends))
+  print("-" * 20)
+  print()
+  print("Test case 1: " + str(seatKnights(n, friends)))
+  print()
 
-
-  friends = [[True]*3 for _ in range(3)]
-  print(seatKnights(len(friends), friends))
-
-
+  # Test case 2
   friends = [
     [True, True, False, True, True],
     [True, True, True, False, True],
@@ -87,8 +87,12 @@ if __name__ == "__main__":
     [True, False, True, True, True],
     [True, True, True, True, True]
   ]
-  print(seatKnights(len(friends), friends))
+  print("-" * 20)
+  print()
+  print("Test case 2: " + str(seatKnights(len(friends), friends)))
+  print()
 
+  # Test case 3
   friends = [
     [True, False, False, True, True, True],
     [False, True, False, True, True, True],
@@ -97,4 +101,8 @@ if __name__ == "__main__":
     [True, True, True, False, True, False],
     [True, True, True, False, False, True]
   ]
-  print(seatKnights(len(friends), friends))
+  print("-" * 20)
+  print()
+  print("Test case 3: " + str(seatKnights(len(friends), friends)))
+  print()
+  print("-" * 20)
