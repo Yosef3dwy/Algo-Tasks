@@ -74,3 +74,27 @@ if __name__ == "__main__":
   ]
   n = len(friends)
   print(seatKnights(n, friends))
+
+
+  friends = [[True]*3 for _ in range(3)]
+  print(seatKnights(len(friends), friends))
+
+
+  friends = [
+    [True, True, False, True, True],
+    [True, True, True, False, True],
+    [False, True, True, True, True],
+    [True, False, True, True, True],
+    [True, True, True, True, True]
+  ]
+  print(seatKnights(len(friends), friends))
+
+  friends = [
+    [True, False, False, True, True, True],
+    [False, True, False, True, True, True],
+    [False, False, True, True, True, True],
+    [True, True, True, True, False, False],
+    [True, True, True, False, True, False],
+    [True, True, True, False, False, True]
+  ]
+  print(seatKnights(len(friends), friends))
