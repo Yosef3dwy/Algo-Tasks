@@ -52,13 +52,11 @@ public:
     }
 
 
-    int ops = 0;
     int solveDP(unsigned long long key)
     {   
 
         if(memo.find(key) != memo.end()) return memo[key];
 
-        ops++;
         int Minimum = __INT_MAX__;
 
         int sqNum = 0;
@@ -98,7 +96,7 @@ public:
 
     void printGrid() const
     {
-        cout << endl << "The Toothpick Grid:" << endl;
+        cout << endl << "The Toothpick Grid of size: " << size << endl;
         for (int i = 0; i < 2 * size + 1; ++i)
         {
             for (int j = 0; j < 2 * size + 1; ++j)
@@ -114,19 +112,26 @@ public:
             }
             cout << '\n';
         }
-        cout << endl << endl;
+        cout << endl;
     }
 };
 
 int main()
 {
-    int n = 5;
+    int n;
+
+    do
+    {
+        cout << endl << "Please enter the size of the Square (maximum is size of 5): " << endl;
+        cin >> n;
+    } while (!(n <= 5 && n > 0));
+    
+    
     KillingSquare KS(n);
     KS.printGrid();
 
-    cout << "Minimum Number of removal toothpicks: " << KS.solveDP(0) << endl;
-    cout << "ops: " << KS.ops;
-
+    cout << "Minimum Number of removal toothpicks: " << KS.solveDP(0) << endl << endl;;
+    cout << "=========================================" << endl;
 
     return 0;
 }
