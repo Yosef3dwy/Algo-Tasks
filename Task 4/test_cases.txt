@@ -1,0 +1,109 @@
+Input format: first line is n, then n lines of "x y".
+Any valid coloring is accepted. The outputs below are what Task4.cpp prints.
+
+Input:
+5
+0 0
+1 0
+2 0
+2 1
+0 1
+
+Expected output:
+Bad pairs: 4 -> 3 -> 1 -> 0
+Output Colors: B W W B W
+Valid: yes
+
+Input:
+8
+0 0
+1 0
+2 0
+3 0
+0 1
+1 1
+2 1
+3 1
+
+Expected output:
+Bad pairs: 8 -> 6 -> 4 -> 2 -> 0
+Output Colors: W B W B B W B W
+Valid: yes
+
+Input:
+6
+0 0
+1 0
+2 0
+0 1
+0 2
+5 5
+
+Expected output:
+Bad pairs: 2 -> 1 -> 0
+Output Colors: B W B W B B
+Valid: yes
+
+Input:
+6
+0 0
+1 0
+1 1
+2 1
+2 2
+0 2
+
+Expected output:
+Bad pairs: 6 -> 4 -> 2 -> 0
+Output Colors: W B W B W B
+Valid: yes
+
+Input:
+1
+7 7
+
+Expected output:
+Bad pairs: 0
+Output Colors: B
+Valid: yes
+
+Input:
+8
+0 0
+1 0
+1 1
+2 1
+2 2
+3 2
+3 3
+4 3
+
+Expected output:
+Bad pairs: 7 -> 5 -> 3 -> 1 -> 0
+Output Colors: B W B W B W B W
+Valid: yes
+
+Input:
+4
+-1 -1
+-1 2
+3 -1
+3 2
+
+Expected output:
+Bad pairs: 4 -> 2 -> 0
+Output Colors: W B B W
+Valid: yes
+
+Input:
+5
+0 0
+1 0
+2 0
+3 0
+4 0
+
+Expected output:
+Bad pairs: 2 -> 1 -> 0
+Output Colors: B W B W B
+Valid: yes
