@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Task 4: Point Coloring</title>
+<style>
+:root{--ink:#14213d;--paper:#f3f6fb;--blue:#2a6f97;--amber:#e08a1e;--green:#2e9e5b;--red:#d64545;--mute:#5b6577;--card:#fff}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0f172a;font-family:"Segoe UI",system-ui,Arial,sans-serif;color:var(--ink)}
+#stage{container-type:size;width:min(100vw,177.78vh);aspect-ratio:16/9;margin:0 auto;position:relative;top:50%;transform:translateY(-50%);background:var(--paper);overflow:hidden}
+.slide{position:absolute;inset:0;padding:4cqw 5cqw 5cqw;display:none;flex-direction:column}
+.slide.on{display:flex}
+h1{font-size:6cqw;margin:0 0 1cqw;line-height:1.1}
+h2{font-size:3.6cqw;margin:0 0 1.5cqw;color:var(--blue)}
+p,li{font-size:2.2cqw;line-height:1.45;margin:0 0 1cqw}
+ul{margin:0;padding-left:2.4cqw}
+.row{display:flex;gap:3cqw;align-items:center;flex:1}
+.row>*{flex:1}
+.card{background:var(--card);border-radius:1cqw;padding:1.8cqw;border:.15cqw solid #d5dcea}
+.big{font-size:3cqw;font-weight:700}
+.tag{display:inline-block;padding:.2cqw 1cqw;border-radius:2cqw;color:#fff;font-size:1.8cqw;font-weight:600}
+.flow{display:flex;align-items:stretch;gap:1.2cqw;margin:1.5cqw 0}
+.flow .card{flex:1;text-align:center;font-size:2cqw;display:flex;align-items:center;justify-content:center;min-height:11cqw}
+.flow .ar{flex:0;font-size:3cqw;align-self:center;color:var(--mute)}
+code,pre{font-family:Consolas,"Courier New",monospace;font-size:1.9cqw;margin:0}
+pre{line-height:1.5}
+.ex{display:grid;grid-template-columns:20cqw 1fr 11cqw;gap:1cqw;align-items:center;margin-bottom:.6cqw}
+.ex b{font-size:2cqw}
+.bad{font-size:2cqw;text-align:center;font-weight:700}
+footer{position:absolute;left:5cqw;right:5cqw;bottom:1.5cqw;display:flex;justify-content:space-between;font-size:1.5cqw;color:var(--mute)}
+.title{justify-content:center;background:var(--ink);color:#fff}
+.title h2{color:#9cc9e6;font-size:3cqw}
+.title p{color:#c9d3e6;font-size:2.4cqw}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<section class="slide title">
+  <h1>Point Coloring</h1>
+  <h2>Task 4 with Iterative Improvement</h2>
+  <p>Kevin Hany Beshara, 2300381</p>
+  <p>EED461 Design and Analysis of Algorithms</p>
+</section>
+
+<section class="slide">
+  <h2>The problem</h2>
+  <div class="row">
+    <div>
+      <p>We have n points on a plane.</p>
+      <p>Color each point <b>black</b> or <b>white</b>.</p>
+      <p>On every row and every column, black and white must be <b>equal or differ by 1</b>.</p>
+      <p>Each point is on a row and a column at the same time, so fixing one line can break the other.</p>
+    </div>
+    <div class="card" id="plot1"></div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>Idea: make pairs</h2>
+  <div class="row">
+    <div>
+      <p>In each row, sort the points and pair them: 1st with 2nd, 3rd with 4th.</p>
+      <p>Do the same in each column.</p>
+      <p>If every pair has one black and one white point, every line is balanced.</p>
+      <p><span class="tag" style="background:var(--red)">Bad pair</span> = both points have the same color.</p>
+    </div>
+    <div class="card"><div id="plot2"></div>
+      <p style="font-size:1.8cqw;margin:0"><b style="color:var(--blue)">Blue</b> = row pair, <b style="color:var(--amber)">orange</b> = column pair</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>The pairs form chains</h2>
+  <div class="card" style="margin-bottom:2cqw"><div id="chain1"></div></div>
+  <ul>
+    <li>Each point is in at most 2 pairs: one in its row, one in its column.</li>
+    <li>So the pairs form chains or cycles.</li>
+    <li>Row and column pairs take turns, so every cycle has an even length.</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <h2>Iterative improvement</h2>
+  <div class="flow">
+    <div class="card"><div><b>1. Start</b><br>all points black</div></div><div class="ar">&rarr;</div>
+    <div class="card"><div><b>2. Count</b><br>the bad pairs</div></div><div class="ar">&rarr;</div>
+    <div class="card"><div><b>3. Improve</b><br>flip a part of a chain</div></div><div class="ar">&rarr;</div>
+    <div class="card"><div><b>4. Check</b><br>0 bad pairs? Stop</div></div>
+  </div>
+  <p style="text-align:center;color:var(--mute)">If not 0, go back to step 2.</p>
+  <ul>
+    <li>Objective: the number of bad pairs. We want 0.</li>
+    <li>Move: take a bad pair, then flip the points along the chain until the next bad pair or the end.</li>
+    <li>Each move fixes 1 or 2 bad pairs and never breaks a good pair.</li>
+    <li>At 0 bad pairs, every line is balanced. The answer is correct.</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <h2>Example with 5 points</h2>
+  <p style="margin-bottom:1.2cqw">Chain: P2, P1, P5, P4, P3. <span style="color:var(--red)"><b>Red</b></span> = bad pair, <span style="color:var(--green)"><b>green</b></span> = good pair, orange ring = flipped.</p>
+  <div id="steps"></div>
+</section>
+
+<section class="slide">
+  <h2>Complexity and demo</h2>
+  <div class="row">
+    <div>
+      <div class="card" style="margin-bottom:1.5cqw">
+        <p class="big" style="margin:0">Time: O(n&sup2;) worst case</p>
+        <p style="margin:0">Sorting is O(n log n). At most n moves, each walks one chain.</p>
+      </div>
+      <div class="card">
+        <p class="big" style="margin:0">Space: O(n)</p>
+        <p style="margin:0">Pairs, neighbor lists and colors.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p style="margin:0 0 .8cqw"><b>Demo input</b></p>
+<pre>5
+0 0
+1 0
+2 0
+2 1
+0 1</pre>
+      <p style="margin:1.2cqw 0 .8cqw"><b>Expected output</b></p>
+<pre>Bad pairs: 4 -> 3 -> 1 -> 0
+Output Colors: B W W B W
+Valid: yes</pre>
+    </div>
+  </div>
+</section>
+
+<footer><span>Kevin Hany Beshara | 2300381</span><span id="no"></span></footer>
+</div>
+
+<script>
+// Points P1..P5 as [x, y]
+const P=[[0,0],[1,0],[2,0],[2,1],[0,1]];
+
+function circle(x,y,c,t,r,ring){
+  const fill=c=='B'?'#14213d':c=='W'?'#fff':'#9aa5b8';
+  const tc=c=='B'?'#fff':'#14213d';
+  return `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${ring||'#14213d'}" stroke-width="${ring?5:2}"/>`+
+         `<text x="${x}" y="${y+5}" text-anchor="middle" font-size="${r>20?15:14}" font-weight="700" fill="${tc}">${t}</text>`;
+}
+
+function plot(id,colors,pairs){
+  const s=90,ox=60,oy=45;
+  let h='<svg viewBox="0 0 300 180" width="100%">';
+  for(let i=0;i<3;i++)h+=`<line x1="${ox+i*s}" y1="${oy-30}" x2="${ox+i*s}" y2="${oy+s+30}" stroke="#cdd5e3"/>`;
+  for(let j=0;j<2;j++)h+=`<line x1="${ox-30}" y1="${oy+j*s}" x2="${ox+2*s+30}" y2="${oy+j*s}" stroke="#cdd5e3"/>`;
+  if(pairs)[[0,1,'#2a6f97'],[4,3,'#2a6f97'],[0,4,'#e08a1e'],[2,3,'#e08a1e']].forEach(([a,b,c])=>{
+    h+=`<line x1="${ox+P[a][0]*s}" y1="${oy+P[a][1]*s}" x2="${ox+P[b][0]*s}" y2="${oy+P[b][1]*s}" stroke="${c}" stroke-width="7" stroke-linecap="round"/>`;});
+  P.forEach((p,i)=>{h+=circle(ox+p[0]*s,oy+p[1]*s,colors[i],'P'+(i+1),17);});
+  document.getElementById(id).innerHTML=h+'</svg>';
+}
+
+// order in the chain: P2, P1, P5, P4, P3
+function chain(id,cols,flip,labels){
+  const names=['P2','P1','P5','P4','P3'],tags=['Row','Column','Row','Column'];
+  let h='<svg viewBox="0 0 520 '+(labels?100:80)+'" width="100%">';
+  for(let i=0;i<4;i++){
+    const bad=cols[i]==cols[i+1],x1=45+i*107;
+    h+=`<line x1="${x1}" y1="40" x2="${x1+107}" y2="40" stroke="${bad?'#d64545':'#2e9e5b'}" stroke-width="${bad?8:5}"/>`;
+    if(labels)h+=`<text x="${x1+53}" y="90" text-anchor="middle" font-size="14" fill="#5b6577">${tags[i]} pair</text>`;
+  }
+  names.forEach((n,i)=>{h+=circle(45+i*107,40,cols[i],n,22,flip&&flip.includes(i)?'#e08a1e':null);});
+  document.getElementById(id).innerHTML=h+'</svg>';
+}
+
+plot('plot1',['B','W','W','B','W'],false);
+plot('plot2',[null,null,null,null,null],true);
+chain('chain1',['W','B','W','B','W'],null,true);
+
+const steps=[
+  ['Start','BBBBB',[],4],
+  ['Move 1: flip P2','WBBBB',[0],3],
+  ['Move 2: flip P4','WBBWB',[3],1],
+  ['Move 3: flip P5, P4, P3','WBWBW',[2,3,4],0]
+];
+document.getElementById('steps').innerHTML=steps.map((s,i)=>
+  `<div class="ex"><b>${s[0]}</b><div id="st${i}"></div><div class="bad" style="color:${s[3]?'#d64545':'#2e9e5b'}">Bad pairs: ${s[3]}</div></div>`).join('');
+steps.forEach((s,i)=>chain('st'+i,s[1].split(''),s[2]));
+
+// Slide navigation: arrow keys, click, F for full screen
+const S=[...document.querySelectorAll('.slide')];let k=0;
+function go(n){
+  k=Math.max(0,Math.min(S.length-1,n));
+  S.forEach((s,i)=>s.classList.toggle('on',i==k));
+  document.getElementById('no').textContent=(k+1)+' / '+S.length;
+  try{history.replaceState(null,'','#'+(k+1));}catch(e){}
+}
+addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown',' '].includes(e.key))go(k+1);
+  if(['ArrowLeft','PageUp'].includes(e.key))go(k-1);
+  if(e.key=='f'||e.key=='F')document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();
+});
+document.getElementById('stage').addEventListener('click',e=>go(e.clientX>innerWidth/2?k+1:k-1));
+go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
